@@ -61,12 +61,23 @@ var ROUNDS = [
     {home:"Haramball", away:"Brazilian Pharaohs", goals:[["Brazilian Pharaohs","Hamza Ahmad",2]]},
     {home:"Taim FC", away:"Outcast FC", goals:[["Taim FC","Hamzah Alhamad",1],["Taim FC","Ibrahim Taher",2]]},
     {home:"Chevapi FC", away:"Caballo Court FC", goals:[["Chevapi FC","Adam Altrakrouri",2],["Chevapi FC","Ismail",2],["Chevapi FC","Own goal",1],["Caballo Court FC","Paxton Husted",1],["Caballo Court FC","Mohammad Moktad",1]]}
+  ]},
+  // "Unknown" goals count in the score but no scorer or minute is shown
+  {round:7, name:"Rounds 7 & 8", day:"Saturday 7 November", played:true, note:"Doubleheader", matches:[
+    {home:"Ilyes FC", away:"Brazilian Pharaohs", goals:[], forfeit:"home"},
+    {home:"Golden Dawn", away:"Outcast FC", goals:[["Golden Dawn","Ali Shahab",[5,12]],["Golden Dawn","Murtaza",[12]]]},
+    {home:"Haramball", away:"Caballo Court FC", goals:[["Haramball","Muad Yussuf",[4]],["Haramball","Own goal",[7]]]},
+    {home:"Taim FC", away:"Chevapi FC", goals:[["Taim FC","Malik Helwani",[1]],["Chevapi FC","Unknown",1],["Taim FC","Ikhana Hildebolt",[14]]]},
+    {home:"Outcast FC", away:"Ilyes FC", goals:[], forfeit:"away"},
+    {home:"Caballo Court FC", away:"Brazilian Pharaohs", goals:[["Caballo Court FC","Saeed Abukanan",[5,11]],["Brazilian Pharaohs","Hamza Ahmad",[8,12]],["Brazilian Pharaohs","Marawan Mostafa",[8]],["Brazilian Pharaohs","Omar Elbealy",[13]]]},
+    {home:"Chevapi FC", away:"Golden Dawn", goals:[], forfeit:"away"},
+    {home:"Taim FC", away:"Haramball", goals:[["Taim FC","Ibrahim Taher",[3]],["Taim FC","Om Uppara",[10]],["Haramball","Muad Yussuf",[11]]]}
   ]}
 ];
 
 /* Announcements shown at the top of Next Matchday, e.g. a weekend with no games.
    Delete a line once it has passed. */
-var NOTICES = ["No games on Saturday 31 October."];
+var NOTICES = [];
 
 /* Players listed here come first when several players are level on goals.
    Everyone else is alphabetical. */
@@ -79,7 +90,7 @@ var SCORER_OWN_RANK = ["Adam Altrakrouri"];
 /* Squads — names only. Add a player by adding their name to the list. */
 var ROSTERS = [
   {team:"Outcast FC", players:["Mohammed Rayhaan","Fuzail Pasha","Daris Halilic","Fakhir Haque","Fahim Salam","Shaharyar Fareed"]},
-  {team:"Caballo Court FC", players:["Behzad Sedeiqi","Ahmed Alyahya","Mezo Abuawwad","Hamzah Alrashid","Mohammad Moktad","Khalaf Alrashid","Paxton Husted"]},
+  {team:"Caballo Court FC", players:["Behzad Sedeiqi","Ahmed Alyahya","Mezo Abuawwad","Hamzah Alrashid","Mohammad Moktad","Khalaf Alrashid","Paxton Husted","Saeed Abukanan"]},
   {team:"Chevapi FC", players:["Mujahed","Abdallah","Farooq","Ismail","Adam Altrakrouri","Zaid","Zain","Noor"]},
   {team:"Taim FC", players:["Ibrahim Taher","Ikhana Hildebolt","Om Uppara","Malik Helwani","Hamzah Alhamad","Ali Abdulsattar","Taim Abdulnabi","Rayan Haq"]},
   {team:"Haramball", players:["Muad Yussuf","Saad Salahudiin","Aarizz Mohammed","Hashiir Khan","Ameer Darbadwan","Zaidan Alhemiary","Ashaz"]},

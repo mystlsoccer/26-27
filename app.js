@@ -78,7 +78,8 @@ function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&
 function el(id){ return document.getElementById(id); }
 function signed(n){ return n > 0 ? "+" + n : n < 0 ? "−" + Math.abs(n) : "0"; }
 function scorerLines(m, team){
-  var gs = (m.goals || []).filter(function(g){ return g[0] === team; });
+  // an "Unknown" goal counts in the score, but there's no scorer to list
+  var gs = (m.goals || []).filter(function(g){ return g[0] === team && g[1] !== "Unknown"; });
   return gs.map(function(g){
     var detail = Array.isArray(g[2])
       ? " " + g[2].map(function(min){ return min + "'"; }).join(", ")
