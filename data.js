@@ -95,8 +95,9 @@ var PLAYOFFS = {
     semi2:   {score:null},   // seed 2 v winner of r1b
     third:   {score:null},   // the two semi-final losers
     final:   {score:null}    // the two semi-final winners
-  },
-  prizes: [["1st", "$500"], ["2nd", "$250"], ["3rd", "$100"]]
+  }
+  // To show prize money under the bracket, add a comma after the } above and then:
+  //   prizes: [["1st", "$500"], ["2nd", "$250"], ["3rd", "$100"]]
 };
 
 /* Announcements shown at the top of Next Matchday, e.g. a weekend with no games.

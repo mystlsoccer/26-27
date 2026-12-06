@@ -266,9 +266,9 @@ if(PO){
     '<div class="po-tree">' + half(1, "semi1", "r1a") + half(2, "semi2", "r1b") +
       '<span class="po-vs po-final-vs">VS</span></div>' + pensNote("final") +
     '<div class="po-extras">' + extra("7th place · " + r1Day, "seventh") + extra("3rd place · " + finDay, "third") + '</div>' +
-    '<ul class="po-prizes">' + (PO.prizes || []).map(function(p){
+    (PO.prizes && PO.prizes.length ? '<ul class="po-prizes">' + PO.prizes.map(function(p){
       return '<li><span>' + esc(p[0]) + '</span><b>' + esc(p[1]) + '</b></li>';
-    }).join("") + '</ul>';
+    }).join("") + '</ul>' : '');
 
   // once the league rounds are done, the playoff games become the next matchday
   if(!upcoming.length){
