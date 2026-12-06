@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 <header class="mast">
@@ -34,6 +34,7 @@
 
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
+    <a href="#playoffs" id="navPlayoffs">Playoffs</a>
     <a href="#table">Table</a>
     <a href="#scorers">Scorers</a>
     <a href="#results">Results</a>
@@ -46,6 +47,11 @@
 </nav>
 
 <main class="wrap">
+  <section id="playoffs">
+    <div class="title"><h2>Playoffs</h2><p id="playoffsSub"></p></div>
+    <div id="playoffsBody"></div>
+  </section>
+
   <section id="table">
     <div class="title"><h2>League Table</h2><p id="tableSub"></p></div>
     <div class="table-wrap">
@@ -76,7 +82,7 @@
   <section id="fixtures">
     <div class="label"><h2>Upcoming Fixtures</h2></div>
     <div class="fx-groups" id="laterBody"></div>
-    <p class="key">Double round-robin: every team plays every other team twice across 14 rounds. Later rounds are added as they're confirmed.</p>
+    <p class="key" id="fixturesKey">Double round-robin: every team plays every other team twice across 14 rounds. Later rounds are added as they're confirmed.</p>
   </section>
 
   <section id="squads">
@@ -120,7 +126,7 @@
     if(next) s.onload = next;
     document.body.appendChild(s);
   }
-  load("data.js?t=" + Date.now(), function(){ load("app.js?v=18"); });
+  load("data.js?t=" + Date.now(), function(){ load("app.js?v=19"); });
 })();
 </script>
 </body>

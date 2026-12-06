@@ -223,3 +223,96 @@ footer p{margin:8px 0 0;font-size:12px;color:var(--on-green-2)}
 
 /* a forfeited game: 3-0 awarded, nobody scored */
 .forfeit{margin:14px 0 0;padding-top:12px;border-top:1px dashed #D7E4DB;font-size:13px;font-weight:600;color:var(--ink-3);text-align:center}
+
+/* ---------- playoffs bracket ----------
+   The league's playoff poster in the site's own colours: white team boxes,
+   pale-lime boxes for the two seeds with a bye, lime boxes for the final,
+   dashed glass boxes for places still to be decided. Phones and tablets get
+   each half as one column; wide screens get the poster's four columns. */
+#playoffs{--g:40px;--line:rgba(255,255,255,.55)}
+.po-head{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px 0 14px}
+.po-cup{width:66px;height:66px;fill:var(--gold);filter:drop-shadow(0 5px 10px rgba(0,0,0,.22))}
+.po-cup .h{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round}
+.po-cup .s{fill:var(--forest)}
+.po-final-tag{background:var(--gold);color:var(--ink);border-radius:999px;padding:6px 18px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.po-champ{margin:0;text-align:center;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lime-text)}
+.po-champ b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;text-transform:none;color:#fff;line-height:1.15}
+
+.po-tree{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.po-half{display:flex;flex-direction:column;min-width:0}
+
+.po-slot{display:flex;align-items:center;gap:12px;min-width:0;min-height:60px;padding:9px 14px;border-radius:16px;background:var(--card);color:var(--ink)}
+.po-seed{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--green);color:#fff;font-weight:800;font-size:15px}
+.po-name{flex:1;min-width:0;font-weight:800;font-size:16px;line-height:1.15;letter-spacing:-.01em}
+.po-name small{display:block;margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.po-score{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:999px;background:var(--green);color:#fff;font-size:17px;font-weight:700}
+.po-slot.bye{background:#E6F4BF}
+.po-slot.berth{background:var(--lime)}
+.po-slot.berth .po-seed{background:var(--ink);color:var(--lime)}
+.po-slot.tbd{background:var(--glass);color:#fff;border:2px dashed rgba(255,255,255,.42)}
+.po-slot.tbd .po-seed{background:rgba(255,255,255,.2)}
+.po-slot.tbd small{color:var(--lime-text)}
+.po-slot.lost{opacity:.62}
+.po-slot.lost .po-score{background:#DCE8E0;color:var(--ink)}
+.po-win .po-slot{height:64px}
+
+.po-vs{position:relative;z-index:1;flex:none;background:var(--forest);color:#fff;border:1px solid var(--glass-line);border-radius:8px;padding:3px 9px;font-size:11px;font-weight:700;letter-spacing:.08em;line-height:1.4}
+.po-final-vs{position:absolute;left:50%;top:32px;transform:translate(-50%,-50%);z-index:2}
+
+/* connecting lines, each carrying a label for the stage below it */
+.po-join,.po-stem{position:relative;height:46px}
+.po-join::before,.po-stem::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
+.po-join::after{content:none}
+.po-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;white-space:nowrap;background:var(--forest);color:var(--lime-text);border:1px solid var(--glass-line);border-radius:999px;padding:4px 12px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+.po-semi,.po-r1{display:flex;flex-direction:column}
+.po-semi .po-vs,.po-r1 .po-vs{align-self:center;margin:-7px 0}
+.po-skip{display:none}
+.po-pens{margin:6px 0 0;text-align:center;font-size:12px;font-weight:600;color:var(--on-green-2)}
+
+.po-extras{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}
+.po-extra h4{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--lime-text);margin:0 0 9px 4px}
+.po-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+
+.po-prizes{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.po-prizes li{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:14px 10px;border-radius:18px;background:var(--card);color:var(--ink)}
+.po-prizes li:nth-child(1){background:var(--gold)}
+.po-prizes li:nth-child(2){background:var(--lime)}
+.po-prizes span{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.po-prizes b{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}
+
+@media(min-width:880px){
+  /* the poster's layout: bye seed beside the Round 1 winner, Round 1 underneath */
+  .po-tree .po-name{font-size:15px}
+  .po-join{height:76px}
+  .po-join::before{bottom:auto;height:46px}
+  .po-join .po-tag{top:23px}
+  .po-join::after{content:"";position:absolute;top:44px;bottom:0;left:calc((100% - var(--g))/4);right:calc((100% - var(--g))/4);border:2px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0}
+  .po-semi{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g)}
+  .po-semi .po-vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+  .po-lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g)}
+  .po-skip{display:flex;align-items:center;justify-content:center;margin-top:16px;text-align:center;border:2px dashed rgba(255,255,255,.32);border-radius:16px;font-size:11px;font-weight:700;letter-spacing:.16em;line-height:1.7;text-transform:uppercase;color:var(--on-green-2)}
+  .po-extras{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+}
+
+@media (max-width:640px){
+  .po-cup{width:54px;height:54px}
+  .po-final-tag{font-size:11px;padding:5px 14px}
+  .po-tree{gap:28px}
+  .po-slot{gap:8px;min-height:54px;padding:8px 9px;border-radius:14px}
+  .po-seed{width:26px;height:26px;border-radius:8px;font-size:13px}
+  .po-name{font-size:13px}
+  .po-name small{font-size:8.5px;letter-spacing:.1em}
+  .po-score{min-width:26px;height:26px;font-size:14px}
+  .po-tree .po-slot{min-height:64px}   /* room for a two-line name, so both halves line up */
+  .po-win .po-slot{height:58px;min-height:0}
+  .po-final-vs{top:29px}
+  .po-vs{padding:2px 7px;font-size:10px}
+  .po-join,.po-stem{height:42px}
+  .po-tag{padding:3px 8px;font-size:8.5px;letter-spacing:.07em}
+  .po-extras{margin-top:24px}
+  .po-prizes{gap:8px;margin-top:18px}
+  .po-prizes li{flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:16px}
+  .po-prizes span{font-size:10.5px}
+  .po-prizes b{font-size:23px}
+}

@@ -75,6 +75,30 @@ var ROUNDS = [
   ]}
 ];
 
+/* Playoffs. Top 6 qualify; seeds 1 and 2 skip Round 1.
+   After a playoff game, replace  score:null  with the score, home side first,
+   e.g.  score:[2,1]. If it finished level and went to penalties, also add
+   pens:"home" or pens:"away" for the side that won, e.g. {score:[1,1], pens:"away"}.
+   Winners move through the bracket by themselves.
+   Delete this whole block (or set it to null) to take the playoffs off the site. */
+var PLAYOFFS = {
+  tagline: "Top 6 · Season Finale",
+  seeds: ["Brazilian Pharaohs", "Haramball", "Taim FC", "Chevapi FC",
+          "Caballo Court FC", "Ilyes FC", "Golden Dawn", "Outcast FC"],
+  round1Day: "Sunday 6 December",
+  finalsDay: "Saturday 12 December",
+  games: {
+    r1a:     {home:"Chevapi FC",  away:"Caballo Court FC", score:null},  // seed 4 v seed 5
+    r1b:     {home:"Taim FC",     away:"Ilyes FC",         score:null},  // seed 3 v seed 6
+    seventh: {home:"Golden Dawn", away:"Outcast FC",       score:null},  // 7th place game
+    semi1:   {score:null},   // seed 1 v winner of r1a
+    semi2:   {score:null},   // seed 2 v winner of r1b
+    third:   {score:null},   // the two semi-final losers
+    final:   {score:null}    // the two semi-final winners
+  },
+  prizes: [["1st", "$500"], ["2nd", "$250"], ["3rd", "$100"]]
+};
+
 /* Announcements shown at the top of Next Matchday, e.g. a weekend with no games.
    Delete a line once it has passed. */
 var NOTICES = [];
@@ -128,8 +152,10 @@ var RULES = [
   ]},
   {title:"Standings & prizes", items:[
     ["Points", "Win 3 · Draw 1 · Loss 0"],
-    ["1st place", "$400 per team"],
-    ["2nd place", "$200 per team"],
+    ["Playoffs", "Top 6 qualify · Seeds 1 and 2 go straight to the semi-finals"],
+    ["1st place", "$500"],
+    ["2nd place", "$250"],
+    ["3rd place", "$100"],
     ["Tiebreakers", "1. Goal difference · 2. Head to head · 3. Goals against · 4. Disciplinary record"]
   ]}
 ];

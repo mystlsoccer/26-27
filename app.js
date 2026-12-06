@@ -171,6 +171,141 @@ if(upcoming.length){
   el("laterBody").innerHTML = '<p class="note">More fixtures coming soon.</p>';
 }
 
+/* ---------- playoffs ---------- */
+var PO = typeof PLAYOFFS !== "undefined" ? PLAYOFFS : null;
+if(PO){
+  var PG = PO.games;
+  var shortDay = function(d){ return d.split(" ").map(function(w){ return /^\d/.test(w) ? w : w.slice(0, 3); }).join(" "); };
+  var nick = function(t){ return t.split(" ")[0]; };
+  var seedOf = function(t){ var i = PO.seeds.indexOf(t); return i === -1 ? "" : i + 1; };
+  var known = function(t){ return {team:t}; };
+  var tbd = function(mark, big, small){ return {mark:mark, big:big, small:small}; };
+
+  // who is on each side of a game: a team, or a placeholder until it's decided
+  var sides = function(k){
+    if(k === "semi1") return [known(PO.seeds[0]), outcome("r1a", true)];
+    if(k === "semi2") return [known(PO.seeds[1]), outcome("r1b", true)];
+    if(k === "final") return [outcome("semi1", true), outcome("semi2", true)];
+    if(k === "third") return [outcome("semi1", false), outcome("semi2", false)];
+    return [known(PG[k].home), known(PG[k].away)];
+  };
+  // 0 or 1 for the side that won, null if not played yet
+  var winnerIdx = function(k){
+    var s = PG[k].score;
+    if(!s) return null;
+    if(s[0] !== s[1]) return s[0] > s[1] ? 0 : 1;
+    return PG[k].pens === "home" ? 0 : PG[k].pens === "away" ? 1 : null;
+  };
+  function outcome(k, wantWinner){
+    var w = winnerIdx(k), ss = sides(k);
+    if(w !== null && ss[0].team && ss[1].team) return ss[wantWinner ? w : 1 - w];
+    var what = wantWinner ? "Winner" : "Loser", mark = wantWinner ? "W" : "L";
+    if(k === "semi1" || k === "semi2") return tbd(mark, "Semi " + k.slice(4), what.toLowerCase());
+    if(!PG[k].home) return tbd(mark, k === "final" ? "Final" : "3rd place", what.toLowerCase());
+    return tbd(mark, what, nick(PG[k].home) + " / " + nick(PG[k].away));
+  }
+  var sideName = function(s){
+    return s.team || s.big + " " + s.small;   // "Winner Chevapi / Caballo", "Semi 1 winner"
+  };
+
+  // one team box. game + index adds the score once the game is played
+  var slot = function(s, k, i, extra){
+    var cls = "po-slot" + (extra ? " " + extra : ""), score = "";
+    if(k && PG[k].score && s.team){
+      var w = winnerIdx(k);
+      cls += w === i ? " won" : " lost";
+      score = '<b class="po-score">' + PG[k].score[i] + '</b>';
+    }
+    if(!s.team){
+      return '<div class="' + cls + ' tbd"><span class="po-seed">' + s.mark + '</span>' +
+        '<span class="po-name">' + esc(s.big) + '<small>' + esc(s.small) + '</small></span></div>';
+    }
+    var sub = "Seed " + seedOf(s.team) + (extra === "bye" ? " · Bye" : "");
+    return '<div class="' + cls + '"><span class="po-seed">' + seedOf(s.team) + '</span>' +
+      '<span class="po-name">' + esc(s.team) + '<small>' + sub + '</small></span>' + score + '</div>';
+  };
+  var pensNote = function(k){
+    var s = PG[k].score;
+    return s && s[0] === s[1] && winnerIdx(k) !== null ? '<p class="po-pens">Decided on penalties</p>' : '';
+  };
+  var VS = '<span class="po-vs">VS</span>';
+
+  var r1Day = shortDay(PO.round1Day), finDay = shortDay(PO.finalsDay);
+  var half = function(n, semi, r1){
+    var ss = sides(semi), rs = sides(r1), win = outcome(semi, true);
+    return '<div class="po-half">' +
+      '<div class="po-win">' + (win.team
+        ? slot(win, "final", n - 1, "berth")
+        : '<div class="po-slot berth"><span class="po-seed">★</span><span class="po-name">Semi ' + n + '<small>Winner</small></span></div>') + '</div>' +
+      '<div class="po-join"><span class="po-tag">Semi ' + n + ' · ' + finDay + '</span></div>' +
+      '<div class="po-semi">' + slot(ss[0], semi, 0, "bye") + VS + slot(ss[1], semi, 1) + '</div>' + pensNote(semi) +
+      '<div class="po-lower">' +
+        '<div class="po-skip"><span>Seed ' + n + '<br>skips Round 1</span></div>' +
+        '<div class="po-col">' +
+          '<div class="po-stem"><span class="po-tag">Round 1 · ' + r1Day + '</span></div>' +
+          '<div class="po-r1">' + slot(rs[0], r1, 0) + VS + slot(rs[1], r1, 1) + '</div>' + pensNote(r1) +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  };
+  var extra = function(title, k){
+    var ss = sides(k);
+    return '<div class="po-extra"><h4>' + title + '</h4><div class="po-row">' +
+      slot(ss[0], k, 0) + VS + slot(ss[1], k, 1) + '</div>' + pensNote(k) + '</div>';
+  };
+  var champ = outcome("final", true);
+
+  el("playoffsSub").textContent = PO.tagline || "";
+  el("playoffsBody").innerHTML =
+    '<div class="po-head">' +
+      '<svg class="po-cup" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v14c0 9-6 16-14 16S18 31 18 22z"/><path class="h" d="M18 12H9c0 9 4 14 10 15M46 12h9c0 9-4 14-10 15"/><path d="M28 38h8v9h-8zM20 47h24v8H20z"/><path class="s" d="M32 14l2.4 5 5.4.6-4 3.7 1.1 5.4-4.9-2.8-4.9 2.8 1.1-5.4-4-3.7 5.4-.6z"/></svg>' +
+      (champ.team
+        ? '<p class="po-champ">Champions<b>' + esc(champ.team) + '</b></p>'
+        : '<span class="po-final-tag">The Final · ' + finDay + '</span>') +
+    '</div>' +
+    '<div class="po-tree">' + half(1, "semi1", "r1a") + half(2, "semi2", "r1b") +
+      '<span class="po-vs po-final-vs">VS</span></div>' + pensNote("final") +
+    '<div class="po-extras">' + extra("7th place · " + r1Day, "seventh") + extra("3rd place · " + finDay, "third") + '</div>' +
+    '<ul class="po-prizes">' + (PO.prizes || []).map(function(p){
+      return '<li><span>' + esc(p[0]) + '</span><b>' + esc(p[1]) + '</b></li>';
+    }).join("") + '</ul>';
+
+  // once the league rounds are done, the playoff games become the next matchday
+  if(!upcoming.length){
+    var stages = [
+      {day:PO.round1Day, name:"Playoffs · Round 1", keys:["r1a", "r1b"]},
+      {day:PO.round1Day, name:"7th place game", keys:["seventh"]},
+      {day:PO.finalsDay, name:"Semi-finals", keys:["semi1", "semi2"]},
+      {day:PO.finalsDay, name:"3rd place game", keys:["third"]},
+      {day:PO.finalsDay, name:"The Final", keys:["final"]}
+    ].map(function(s){
+      s.keys = s.keys.filter(function(k){ return !PG[k].score; });
+      return s;
+    }).filter(function(s){ return s.keys.length; });
+    var group = function(s, withDay){
+      return '<div class="fx-group"><h4>' + esc(s.name) + (withDay ? ' · ' + esc(s.day) : '') + '</h4><ul class="fixtures">' +
+        s.keys.map(function(k){ var ss = sides(k); return fixtureRow({home:sideName(ss[0]), away:sideName(ss[1])}); }).join("") + '</ul></div>';
+    };
+    if(stages.length){
+      var poDay = stages[0].day;
+      var today = stages.filter(function(s){ return s.day === poDay; });
+      var after = stages.filter(function(s){ return s.day !== poDay; });
+      el("nextSub").textContent = poDay + " · Playoffs";
+      el("nextBody").innerHTML = today.map(function(s){ return group(s, false); }).join("");
+      el("laterBody").innerHTML = after.length
+        ? after.map(function(s){ return group(s, true); }).join("")
+        : '<p class="note">This is the last matchday of the season.</p>';
+    } else {
+      el("nextSub").textContent = "Season complete";
+      el("laterBody").innerHTML = '<p class="note">That\'s the season. Thanks for playing.</p>';
+    }
+    el("fixturesKey").hidden = true;
+  }
+} else {
+  el("playoffs").hidden = true;
+  el("navPlayoffs").hidden = true;
+}
+
 // notices (e.g. a weekend off) sit at the top of Next Matchday
 var notices = typeof NOTICES !== "undefined" ? NOTICES : [];
 if(notices.length){
