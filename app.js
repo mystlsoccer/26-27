@@ -55,7 +55,12 @@ function standings(){
 }
 function scorers(){
   var map = {}, keys = [];
-  played.forEach(function(r){
+  var counted = played.slice();
+  var po = typeof PLAYOFFS !== "undefined" ? PLAYOFFS : null;
+  if(po && po.countGoals){
+    counted.push({matches:Object.keys(po.games).map(function(k){ return {goals:po.games[k].goals || []}; })});
+  }
+  counted.forEach(function(r){
     r.matches.forEach(function(m){
       m.goals.forEach(function(g){
         if(g[1] === "Own goal" || g[1] === "Unknown") return;   // not a Golden Boot goal
@@ -78,18 +83,21 @@ function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&
 function el(id){ return document.getElementById(id); }
 function signed(n){ return n > 0 ? "+" + n : n < 0 ? "−" + Math.abs(n) : "0"; }
 function scorerLines(m, team){
-  // an "Unknown" goal counts in the score, but there's no scorer to list
-  var gs = (m.goals || []).filter(function(g){ return g[0] === team && g[1] !== "Unknown"; });
+  // an "Unknown" goal counts in the score; it's listed by its minute alone, with
+  // no name, and not at all if the minute wasn't recorded
+  var gs = (m.goals || []).filter(function(g){ return g[0] === team && (g[1] !== "Unknown" || Array.isArray(g[2])); });
   return gs.map(function(g){
     var detail = Array.isArray(g[2])
-      ? " " + g[2].map(function(min){ return min + "'"; }).join(", ")
-      : (g[2] > 1 ? " ×" + g[2] : "");
-    return '<span>' + esc(g[1]) + '<em>' + detail + '</em></span>';
+      ? g[2].map(function(min){ return min + "'"; }).join(", ")
+      : (g[2] > 1 ? "×" + g[2] : "");
+    if(g[1] === "Unknown") return '<span><em>' + detail + '</em></span>';
+    return '<span>' + esc(g[1]) + '<em>' + (detail ? " " + detail : "") + '</em></span>';
   }).join("");
 }
 function matchCard(m){
-  var h = goalsFor(m, m.home), a = goalsFor(m, m.away);
+  var h = m.score ? m.score[0] : goalsFor(m, m.home), a = m.score ? m.score[1] : goalsFor(m, m.away);
   return '<article class="match' + (m.forfeit ? " is-forfeit" : "") + '">' +
+    (m.tag ? '<p class="match-tag">' + esc(m.tag) + '</p>' : '') +
     '<div class="match-top">' +
       '<h4 class="club home">' + esc(m.home) + '</h4>' +
       '<span class="score">' + h + '<i>–</i>' + a + '</span>' +
@@ -98,6 +106,7 @@ function matchCard(m){
     (m.forfeit
       ? '<p class="forfeit">Forfeited</p>'
       : m.goals.length ? '<div class="scorers"><div class="home">' + scorerLines(m, m.home) + '</div><div class="away">' + scorerLines(m, m.away) + '</div></div>' : '') +
+    (m.pens ? '<p class="forfeit">' + esc(m.pens) + ' won on penalties</p>' : '') +
   '</article>';
 }
 function fixtureRow(m){
@@ -121,7 +130,8 @@ el("stats").innerHTML =
   '<span>' + totalGoals + ' goals</span>';
 
 // league table
-el("tableSub").textContent = roundName(last) + " standings";
+el("tableSub").textContent = (!upcoming.length && typeof PLAYOFFS !== "undefined" && PLAYOFFS)
+  ? "Final regular-season standings" : roundName(last) + " standings";
 el("tbody").innerHTML = tbl.map(function(r, i){
   return '<tr>' +
     '<td class="pos">' + (i + 1) + '</td>' +
@@ -142,15 +152,11 @@ el("boot").innerHTML = shown.map(function(s, i){
   return '<li><span class="rk">' + rank + '</span><span class="who">' + esc(s.player) + '</span>' +
     '<span class="club">' + esc(s.team) + '</span><span class="pill lime">' + s.goals + (s.goals === 1 ? " goal" : " goals") + '</span></li>';
 }).join("");
+if(typeof PLAYOFFS !== "undefined" && PLAYOFFS) el("bootNote").textContent = PLAYOFFS.countGoals ? "League and playoffs" : "Regular season";
 if(rest.length){
   el("bootMoreLabel").textContent = rest.length + " more players on 1 goal";
   el("bootRest").textContent = rest.map(function(s){ return s.player + " (" + s.team + ")"; }).join(" · ");
 } else { el("bootMore").hidden = true; }
-
-// latest round
-el("latestTitle").textContent = roundName(last) + " Results";
-el("latestSub").textContent = last.day;
-el("latest").innerHTML = last.matches.map(matchCard).join("");
 
 // next matchday: every upcoming round on the first upcoming date
 if(upcoming.length){
@@ -173,6 +179,7 @@ if(upcoming.length){
 
 /* ---------- playoffs ---------- */
 var PO = typeof PLAYOFFS !== "undefined" ? PLAYOFFS : null;
+var poPlayed = [];   // playoff matchdays with results, shown alongside the league rounds
 if(PO){
   var PG = PO.games;
   var shortDay = function(d){ return d.split(" ").map(function(w){ return /^\d/.test(w) ? w : w.slice(0, 3); }).join(" "); };
@@ -270,6 +277,19 @@ if(PO){
       return '<li><span>' + esc(p[0]) + '</span><b>' + esc(p[1]) + '</b></li>';
     }).join("") + '</ul>' : '');
 
+  // played playoff games, one "round" per matchday, for the Results sections
+  [
+    {day:PO.round1Day, name:"Playoff Round 1", keys:[["r1a", ""], ["r1b", ""], ["seventh", "7th place game"]]},
+    {day:PO.finalsDay, name:"Playoff Finals", keys:[["semi1", "Semi-final 1"], ["semi2", "Semi-final 2"], ["third", "3rd place game"], ["final", "The Final"]]}
+  ].forEach(function(d){
+    var ms = d.keys.filter(function(k){ return PG[k[0]].score; }).map(function(k){
+      var g = PG[k[0]], ss = sides(k[0]), w = winnerIdx(k[0]);
+      return {home:sideName(ss[0]), away:sideName(ss[1]), score:g.score, goals:g.goals || [], tag:k[1],
+              pens:g.score[0] === g.score[1] && w !== null ? sideName(ss[w]) : ""};
+    });
+    if(ms.length) poPlayed.push({name:d.name, day:d.day, matches:ms});
+  });
+
   // once the league rounds are done, the playoff games become the next matchday
   if(!upcoming.length){
     var stages = [
@@ -314,8 +334,15 @@ if(notices.length){
   }).join(""));
 }
 
+// latest results: the newest league round or playoff matchday
+var shownRounds = played.concat(poPlayed);
+var latest = shownRounds[shownRounds.length - 1];
+el("latestTitle").textContent = roundName(latest) + " Results";
+el("latestSub").textContent = latest.day;
+el("latest").innerHTML = latest.matches.map(matchCard).join("");
+
 // earlier rounds, newest first
-var earlier = played.slice(0, -1).reverse();
+var earlier = shownRounds.slice(0, -1).reverse();
 el("earlier").innerHTML = earlier.length ? earlier.map(function(r){
   return '<div class="round"><div class="label"><h3>' + esc(roundName(r)) + '</h3><span>' + esc(r.day) + (r.note ? " · " + esc(r.note) : "") + '</span></div>' +
     '<div class="matches">' + r.matches.map(matchCard).join("") + '</div>' +

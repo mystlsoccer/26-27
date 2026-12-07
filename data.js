@@ -62,7 +62,8 @@ var ROUNDS = [
     {home:"Taim FC", away:"Outcast FC", goals:[["Taim FC","Hamzah Alhamad",1],["Taim FC","Ibrahim Taher",2]]},
     {home:"Chevapi FC", away:"Caballo Court FC", goals:[["Chevapi FC","Adam Altrakrouri",2],["Chevapi FC","Ismail",2],["Chevapi FC","Own goal",1],["Caballo Court FC","Paxton Husted",1],["Caballo Court FC","Mohammad Moktad",1]]}
   ]},
-  // "Unknown" goals count in the score but no scorer or minute is shown
+  // An "Unknown" goal counts in the score. With a minute, e.g. ["Team","Unknown",[16]],
+  // the site shows just the minute and no name; with only a count it shows nothing.
   {round:7, name:"Rounds 7 & 8", day:"Saturday 7 November", played:true, note:"Doubleheader", matches:[
     {home:"Ilyes FC", away:"Brazilian Pharaohs", goals:[], forfeit:"home"},
     {home:"Golden Dawn", away:"Outcast FC", goals:[["Golden Dawn","Ali Shahab",[5,12]],["Golden Dawn","Murtaza",[12]]]},
@@ -80,6 +81,9 @@ var ROUNDS = [
    e.g.  score:[2,1]. If it finished level and went to penalties, also add
    pens:"home" or pens:"away" for the side that won, e.g. {score:[1,1], pens:"away"}.
    Winners move through the bracket by themselves.
+   goals:[...] works the same as in the league rounds above and puts the game,
+   with its scorers, in the Results section.
+   Playoff goals are left out of Top Goalscorers; set countGoals to true to add them.
    Delete this whole block (or set it to null) to take the playoffs off the site. */
 var PLAYOFFS = {
   tagline: "Top 6 · Season Finale",
@@ -87,10 +91,20 @@ var PLAYOFFS = {
           "Caballo Court FC", "Ilyes FC", "Golden Dawn", "Outcast FC"],
   round1Day: "Sunday 6 December",
   finalsDay: "Saturday 12 December",
+  countGoals: false,
   games: {
-    r1a:     {home:"Chevapi FC",  away:"Caballo Court FC", score:null},  // seed 4 v seed 5
-    r1b:     {home:"Taim FC",     away:"Ilyes FC",         score:null},  // seed 3 v seed 6
-    seventh: {home:"Golden Dawn", away:"Outcast FC",       score:null},  // 7th place game
+    // seed 4 v seed 5
+    r1a: {home:"Chevapi FC", away:"Caballo Court FC", score:[5,4], goals:[
+      ["Chevapi FC","Adam Altrakrouri",[4,13,15,19]],["Chevapi FC","Unknown",[2]],
+      ["Caballo Court FC","Behzad Sedeiqi",[6]],["Caballo Court FC","Mohammad Moktad",[20]],["Caballo Court FC","Unknown",[16,20]]]},
+    // seed 3 v seed 6
+    r1b: {home:"Taim FC", away:"Ilyes FC", score:[6,0], goals:[
+      ["Taim FC","Malik Helwani",[13]],["Taim FC","Ibrahim Taher",[13,15,18]],
+      ["Taim FC","Ali Abdulsattar",[19]],["Taim FC","Hamzah Alhamad",[19]]]},
+    // 7th place game
+    seventh: {home:"Golden Dawn", away:"Outcast FC", score:[4,2], goals:[
+      ["Golden Dawn","Ali Shahab",[4,5]],["Golden Dawn","Unknown",[16,16]],
+      ["Outcast FC","Fuzail Pasha",[18]],["Outcast FC","Unknown",[14]]]},
     semi1:   {score:null},   // seed 1 v winner of r1a
     semi2:   {score:null},   // seed 2 v winner of r1b
     third:   {score:null},   // the two semi-final losers
