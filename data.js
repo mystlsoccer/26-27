@@ -83,7 +83,7 @@ var ROUNDS = [
    Winners move through the bracket by themselves.
    goals:[...] works the same as in the league rounds above and puts the game,
    with its scorers, in the Results section.
-   Playoff goals are left out of Top Goalscorers; set countGoals to true to add them.
+   countGoals: true adds playoff goals to Top Goalscorers; false keeps that list league-only.
    Delete this whole block (or set it to null) to take the playoffs off the site. */
 var PLAYOFFS = {
   tagline: "Top 6 · Season Finale",
@@ -91,7 +91,7 @@ var PLAYOFFS = {
           "Caballo Court FC", "Ilyes FC", "Golden Dawn", "Outcast FC"],
   round1Day: "Sunday 6 December",
   finalsDay: "Saturday 12 December",
-  countGoals: false,
+  countGoals: true,
   games: {
     // seed 4 v seed 5
     r1a: {home:"Chevapi FC", away:"Caballo Court FC", score:[5,4], goals:[
