@@ -105,10 +105,23 @@ var PLAYOFFS = {
     seventh: {home:"Golden Dawn", away:"Outcast FC", score:[4,2], goals:[
       ["Golden Dawn","Ali Shahab",[4,5]],["Golden Dawn","Unknown",[16,16]],
       ["Outcast FC","Fuzail Pasha",[18]],["Outcast FC","Unknown",[14]]]},
-    semi1:   {score:null},   // seed 1 v winner of r1a
-    semi2:   {score:null},   // seed 2 v winner of r1b
-    third:   {score:null},   // the two semi-final losers
-    final:   {score:null}    // the two semi-final winners
+    // seed 1 v winner of r1a: Brazilian Pharaohs v Chevapi FC
+    semi1: {score:[2,1], goals:[
+      ["Brazilian Pharaohs","Omar Elbealy",[5]],["Brazilian Pharaohs","Hamza Ahmad",[15]],
+      ["Chevapi FC","Unknown",[4]]]},
+    // seed 2 v winner of r1b: Haramball v Taim FC
+    semi2: {score:[1,4], goals:[
+      ["Haramball","Muad Yussuf",[10]],
+      ["Taim FC","Hamzah Alhamad",[2]],["Taim FC","Ibrahim Taher",[5]],
+      ["Taim FC","Om Uppara",[8]],["Taim FC","Ali Abdulsattar",[17]]]},
+    // the two semi-final losers: Chevapi FC v Haramball
+    third: {score:[2,6], goals:[
+      ["Chevapi FC","Unknown",[5,14]],
+      ["Haramball","Aarizz Mohammed",[3,4,15]],["Haramball","Muad Yussuf",[18]],["Haramball","Unknown",[10,14]]]},
+    // the two semi-final winners: Brazilian Pharaohs v Taim FC
+    final: {score:[5,4], goals:[
+      ["Brazilian Pharaohs","Hamza Ahmad",[1,5,13]],["Brazilian Pharaohs","Marawan Mostafa",[15]],["Brazilian Pharaohs","Unknown",[1]],
+      ["Taim FC","Hamzah Alhamad",[10]],["Taim FC","Ibrahim Taher",[16]],["Taim FC","Ikhana Hildebolt",[17]],["Taim FC","Unknown",[19]]]}
   }
   // To show prize money under the bracket, add a comma after the } above and then:
   //   prizes: [["1st", "$500"], ["2nd", "$250"], ["3rd", "$100"]]
