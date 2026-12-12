@@ -121,7 +121,7 @@ var PLAYOFFS = {
     // the two semi-final winners: Brazilian Pharaohs v Taim FC
     final: {score:[5,4], goals:[
       ["Brazilian Pharaohs","Hamza Ahmad",[1,5,13]],["Brazilian Pharaohs","Marawan Mostafa",[15]],["Brazilian Pharaohs","Unknown",[1]],
-      ["Taim FC","Hamzah Alhamad",[10]],["Taim FC","Ibrahim Taher",[16]],["Taim FC","Ikhana Hildebolt",[17]],["Taim FC","Unknown",[19]]]}
+      ["Taim FC","Hamzah Alhamad",[10]],["Taim FC","Ibrahim Taher",[16]],["Taim FC","Erastus",[17]],["Taim FC","Unknown",[19]]]}
   }
   // To show prize money under the bracket, add a comma after the } above and then:
   //   prizes: [["1st", "$500"], ["2nd", "$250"], ["3rd", "$100"]]
