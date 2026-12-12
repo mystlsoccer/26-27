@@ -284,7 +284,8 @@ footer p{margin:8px 0 0;font-size:12px;color:var(--on-green-2)}
 
 @media(min-width:880px){
   /* the poster's layout: bye seed beside the Round 1 winner, Round 1 underneath */
-  .po-tree .po-name{font-size:15px}
+  .po-semi .po-slot,.po-r1 .po-slot,.po-extras .po-slot{gap:9px;padding:9px 11px}
+  .po-tree .po-name,.po-extras .po-name{font-size:14.5px}
   .po-join{height:76px}
   .po-join::before{bottom:auto;height:46px}
   .po-join .po-tag{top:23px}
@@ -316,4 +317,15 @@ footer p{margin:8px 0 0;font-size:12px;color:var(--on-green-2)}
   .po-prizes li{flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:16px}
   .po-prizes span{font-size:10.5px}
   .po-prizes b{font-size:23px}
+}
+/* small phones: keep team names clear of the score (the seed is still in the small print) */
+@media (max-width:400px){
+  .po-slot{gap:6px;padding:8px 7px}
+  .po-extras .po-slot:not(.tbd) .po-seed{display:none}
+  .po-extras .po-slot{padding-left:11px}
+}
+@media (max-width:365px){
+  .po-slot:not(.tbd):not(.berth) .po-seed,.po-win .po-slot:not(.tbd) .po-seed{display:none}
+  .po-slot{padding-left:10px}
+  .po-name{font-size:12.5px}
 }
