@@ -117,7 +117,7 @@ var PLAYOFFS = {
     // the two semi-final losers: Chevapi FC v Haramball
     third: {score:[2,6], goals:[
       ["Chevapi FC","Unknown",[5,14]],
-      ["Haramball","Aarizz Mohammed",[3,4,15]],["Haramball","Muad Yussuf",[18]],["Haramball","Unknown",[10,14]]]},
+      ["Haramball","Aarizz Mohammed",[3,4,10,15]],["Haramball","Mekh",[14]],["Haramball","Muad Yussuf",[18]]]},
     // the two semi-final winners: Brazilian Pharaohs v Taim FC
     final: {score:[5,4], goals:[
       ["Brazilian Pharaohs","Hamza Ahmad",[1,5,13]],["Brazilian Pharaohs","Marawan Mostafa",[15]],["Brazilian Pharaohs","Unknown",[1]],
